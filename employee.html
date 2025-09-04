@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Payroll Calculator</title>
+  <script src="jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="employee.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Employee Payroll Calculator</h2>
+
+    <div class="row"><label>Basic Salary:</label><input type="number" id="basic" placeholder="e.g., 50000"></div>
+    <div class="row"><label>HRA:</label><input type="number" id="hra" placeholder="e.g., 20000"></div>
+    <div class="row"><label>DA:</label><input type="number" id="da" placeholder="e.g., 40000"></div>
+    <div class="row"><label>Incentive:</label><input type="number" id="inc" placeholder="e.g., 5000"></div>
+
+    <button id="calcBtn">Calculate Salary</button>
+
+    <div class="result-box">
+      <p class="gross">Gross Salary: <span id="gross">0.00</span></p>
+      <p class="tax">Tax Amount: <span id="tax">0.00</span></p>
+      <p class="net">Net Salary: <span id="net">0.00</span></p>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      // jQuery click action
+      $("#calcBtn").click(function () {
+        const b  = parseFloat($("#basic").val()) || 0;
+        const h  = parseFloat($("#hra").val())   || 0;
+        const d  = parseFloat($("#da").val())    || 0;
+        const i  = parseFloat($("#inc").val())   || 0;
+
+        const gross = b + h + d + i;
+        let rate = 0;
+        if (gross > 80000) rate = 20;
+        else if (gross > 60000) rate = 15;
+        else if (gross > 40000) rate = 10;
+        else if (gross > 20000) rate = 5;
+
+        const tax = gross * rate / 100;
+        const net = gross - tax;
+
+        $("#gross").html(gross.toFixed(2));
+        $("#tax").html(tax.toFixed(2));
+        $("#net").html(net.toFixed(2));
+      });
+    });
+  </script>
+</body>
+</html>
